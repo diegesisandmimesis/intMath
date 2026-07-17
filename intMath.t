@@ -490,3 +490,17 @@ function factorial(v?) {
 
 	return(r);
 }
+
+// Integer division function that rounds instead of truncates.
+intDivide(n, d) {
+	local q, r;
+
+	q = n /d;		// quotient
+	r = n - (q * d);	// remainder
+
+	// Integer rounding fix.
+	if((2 * abs(r)) > abs(d))
+		q += ((n < 0) == (d < 0) ? 1: -1);
+
+	return(q);
+}
