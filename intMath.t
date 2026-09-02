@@ -267,6 +267,22 @@ rlc(a, b, m) {
 	return([ r, m ]);
 }
 
+// Modular multiplicative inverse.
+//
+// Given a congruence
+//
+//	ax ~= 1 (mod m)
+//
+// solves for x.
+mmi(a, m) {
+	local r;
+
+	if((r = rlc(pmod(a, m), 1, m)) == nil)
+		return(nil);
+
+	return(r[1]);
+}
+
 // Chinese remainder theorem implementation.
 // Input is an array of 2-element arrays.  Each 2-element array is
 // one of the modular congruences that is being solved for, in the form
