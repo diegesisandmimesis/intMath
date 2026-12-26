@@ -508,10 +508,11 @@ function factorial(v?) {
 }
 
 // Integer division function that rounds instead of truncates.
-intDivide(n, d) {
+// Safe for any values < INT_MAX.
+intDivideSafe(n, d) {
 	local q, r;
 
-	q = n /d;		// quotient
+	q = n / d;		// quotient
 	r = n - (q * d);	// remainder
 
 	// Integer rounding fix.
@@ -519,4 +520,10 @@ intDivide(n, d) {
 		q += ((n < 0) == (d < 0) ? 1: -1);
 
 	return(q);
+}
+
+// Integer division function that rounds instead of truncates.
+// Note:  unsafe for values where (n + (d / 2)) > INT_MAX.
+intDivide(n, d) {
+	return(((n < 0) == (d < 0)) ? ((n + d / 2) / d) : ((n - d / 2) / d));
 }
